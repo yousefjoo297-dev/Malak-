@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malak ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+
+body{
+  user-select:none;
+  background:linear-gradient(135deg,#000,#3a0000);
+  color:#fff;text-align:center;overflow:hidden
+}
+
+/* رسالة كمبيوتر */
+#desktop{
+  display:none;
+  height:100vh;
+  justify-content:center;
+  align-items:center;
+  font-size:20px;
+}
+
+/* الموقع */
+#login,#content{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px
+}
+
+input{
+  padding:12px;border-radius:25px;border:none;
+  width:230px;text-align:center;font-size:16px
+}
+
+button{
+  margin-top:15px;padding:12px 35px;border:none;border-radius:25px;
+  background:#ff0033;color:#fff;font-size:16px
+}
+
+/* الاسم السينمائي */
+#cinemaName{
+  font-size:40px;
+  letter-spacing:4px;
+  opacity:0;
+  animation:cinema 3s ease forwards;
+}
+
+@keyframes cinema{
+  0%{opacity:0;transform:scale(0.4)}
+  60%{opacity:1;transform:scale(1.15)}
+  100%{opacity:1;transform:scale(1)}
+}
+
+.counter{margin:10px 0;font-size:18px;color:#ffb3b3}
+
+img{
+  width:260px;border-radius:25px;
+  box-shadow:0 0 25px red;margin:15px 0
+}
+
+#message{
+  max-width:90%;
+  max-height:40vh;
+  overflow:auto;
+  background:rgba(0,0,0,.4);
+  padding:15px;
+  border-radius:15px;
+  line-height:1.8;
+  font-size:15px;
+  text-align:right;
+}
+
+audio{display:none}
+
+/* قلوب */
+.heart{position:absolute;color:red;animation:float 6s linear infinite}
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:1}
+  100%{transform:translateY(-10vh);opacity:0}
+}
+</style>
+</head>
+
+<body
+oncontextmenu="return false"
+oncopy="return false"
+oncut="return false"
+onpaste="return false"
+>
+
+<div id="desktop">
+  ❌ الصفحة دي بتشتغل على الموبايل بس
+</div>
+
+<div id="login">
+  <h2>🔒 Secret Page</h2>
+  <p>اكتب الباسورد</p>
+  <input type="password" id="password">
+  <button onclick="check()">دخول</button>
+</div>
+
+<div id="content" style="display:none;">
+  <div id="cinemaName">❤️ MALAK 😍❤️</div>
+  <p>من يوم 12 / 11 / 2020</p>
+
+  <div class="counter">
+    عدّاد الأيام: <strong><span id="days">0</span> يوم</strong>
+  </div>
+
+  <img src="photo.jpg">
+
+  <div id="message"></div>
+
+  <audio id="music" autoplay loop>
+    <source src="bahaa.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+// موبايل بس
+if(window.innerWidth > 768){
+  document.getElementById("login").style.display="none";
+  document.getElementById("desktop").style.display="flex";
+}
+
+// الإعدادات
+const PASSWORD="12112020";
+const START_DATE=new Date("2020-11-12");
+
+// الرسالة كاملة حرفيًا
+const TEXT=`بصي بقا ي ست بنات ♥️👸🏻
+سنه خلصت وانا بحبك وسنه هتدأ وانا  بحبكككك اكتر عموما م مستني يوم زي دا عشن أقولك كد لان ونتي معايا انا عموما كل يوم ف عيد
+بصي بقا انا بحبكك اويي وبحبك اكتر من نفسي وبعشقك حرفيا والمسدج طويل عريض مش هيوصف ربع حبي ليكي وربنا ميحرمنيش منك ابدا ينور عيوني وانتي بجد اقرب ليا من نفسي وبجد بتمني تفضلي معايا طول العمر ومبتبعديش عني تاني ابدا يحته
+مني وبجد
+بحبك اويي اويي اويي
+بجد حابب اقولك اني بجد يبختي بيكي لانك قموره وحنينه و قلبك ابيض وبتخافي عليا اكتر من نفسي بجد  وعلي كل حاجه بتعمليها معايا حبك جوايا بيزيد جوايا وبفضل قاعد أفكر فيكي و اسرح فيكي بالساعات واللّٰه ده غير اني معرفش اعيش من غيرك وبحبك اوي ينور عيني بعشقك يقلبي وبجد بتمني تكوني من نصيبي
+وبحبك يا ام اثيل اكتر من نفسي والله بصي بقا عوزك تعرفي انك حاجة اساسية في حياتي اليوم مينفعش يعدى الا بيكي لانك كل حياتي بحب كل حاجة معاكي متسالنيش إزاى زي ضحكتك وانا بكلمك زى فرحتي لم بلاقي مسدج منك وزى لهفتي عليكي وانتي في الدرس او اي مشوار بتروحي
+بصي والله لو فضلت اوصف واتكلم عنك لبعد ميت سنه مش هقدر اوصف انتي عملتي اي خليتيني مرتاح معاكي وعايزك وشاريكي ومعرفش اعيش من غيرك
+ خليتي لكل دقيقه فيها تبقا احسن من اللي قبلها انا حياتي ملهاش طعم الا بيكي ياماما ياللي كلمه دي متقلتش لحد ولا عمره هتتقال اله ليكي انتي نعمه ربنا كرمني بيها ربنا يخليكي ليا ويحفظك لينا وشوفك احسن وحده ف دونيا وتبقي من نصيبي وشوفك ف بيتي ونجيب اثيل شبهك وحكلها قد اي امك طلعت ميتين امي حورات ومشاكل وصحيان بدري ونزول دروس وقرفتني ف عشتي بس محبتش قدها انا فعلا شريكي وباقي عليكي
+بحبك ي ملك♥️♥️♥️♥️♥️🫂`;
+
+function check(){
+  if(document.getElementById("password").value===PASSWORD){
+    document.getElementById("login").style.display="none";
+    document.getElementById("content").style.display="flex";
+    document.getElementById("music").play();
+    startCounter(); typeText(); hearts();
+  } else alert("❌ باسورد غلط");
+}
+
+function startCounter(){
+  const now=new Date();
+  const diff=Math.floor((now-START_DATE)/(1000*60*60*24));
+  document.getElementById("days").innerText=diff;
+}
+
+function typeText(){
+  const box=document.getElementById("message");
+  let i=0;
+  const t=TEXT.replace(/\n/g,"<br>");
+  const it=setInterval(()=>{
+    box.innerHTML=t.slice(0,i++);
+    box.scrollTop=box.scrollHeight;
+    if(i>t.length) clearInterval(it);
+  },15);
+}
+
+function hearts(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(15+Math.random()*25)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },250);
+}
+</script>
+
+</body>
+</html>
